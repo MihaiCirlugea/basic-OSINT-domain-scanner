@@ -1,16 +1,19 @@
-# Basic OSINT Domain Scanner
+# Disposable Email Checker
 
-A lightweight Python script that verifies if an email domain is disposable, temporary, or potentially malicious using the open Kickbox API.
+A small Python script that tells you whether an email address uses a disposable (temporary) domain, with the free
+[Kickbox](https://open.kickbox.com/) API.
 
-## Features
-- Extracts the domain directly from any given email address.
-- Integrates with the open.kickbox.com API.
-- Parses JSON responses to determine domain status.
+## Run it
 
-## Prerequisites
-- Python 3.x
-- `requests` library
+```bash
+pip install -r requirements.txt
+python osint.py someone@mailinator.com
+```
 
-## Usage
-Run the script and provide the target email when prompted:
-`python osint.py`
+Only the domain is sent to the API, never the full address.
+
+## Known issues
+
+- It checks one thing only. "Not disposable" does not mean that the domain is safe or that the address exists.
+- One address at a time.
+- Planned: MX, SPF and DMARC lookups, to make it a real domain scanner.
